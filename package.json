@@ -1,0 +1,28 @@
+{
+  "name": "benchpress",
+  "version": "1.0.0",
+  "description": "",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kansyakarayush-tech/BenchPress.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/kansyakarayush-tech/BenchPress/issues"
+  },
+  "homepage": "https://github.com/kansyakarayush-tech/BenchPress#readme",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mongoose": "^9.13.7",
+    "nodemon": "^3.1.15"
+  }
+}
