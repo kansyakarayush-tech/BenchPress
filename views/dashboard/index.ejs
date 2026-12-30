@@ -1,16 +1,164 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BenchPress | Dashboard</title>
-    <link rel="stylesheet" href="/css/style.css">
-</head>
-<body>
+<% layout("/layouts/boilerplate") %>
+<main class="container">
+    <%- include("../partials/sidebar.ejs") %>
 
-    <h1>Welcome to BenchPress</h1>
-    <p>Your gym management dashboard.</p>
+    <section class="main-content">
+        <%- include("../partials/navbar.ejs") %>
 
-    <script src="/js/main.js"></script>
-</body>
-</html>
+        <div class="dashboard-content">
+            <!-- Welcome Header -->
+            <div class="welcome">
+                <h1>Good Morning, Gym Owner!</h1>
+                <p>Here's what's happening with your gym today.</p>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions-section">
+                <h2 class="section-heading">Quick Actions</h2>
+                <div class="quick-actions-buttons">
+                    <a href="/members/new" class="action-btn primary-btn">
+                        <i class="fa-solid fa-user-plus"></i>
+                        <span>Add Member</span>
+                    </a>
+                    <a href="/payments/new" class="action-btn">
+                        <i class="fa-solid fa-indian-rupee-sign"></i>
+                        <span>Record Payment</span>
+                    </a>
+                    <a href="/members" class="action-btn">
+                        <i class="fa-solid fa-users"></i>
+                        <span>View Members</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Responsive Statistics Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-label">Total Members</span>
+                        <div class="stat-icon blue-icon">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">167</div>
+                    <div class="stat-trend neutral">
+                        <span>All registered profiles</span>
+                    </div>
+                </div>
+
+                <div class="stat-card glow-purple">
+                    <div class="stat-header">
+                        <span class="stat-label">Active Members</span>
+                        <div class="stat-icon purple-icon">
+                            <i class="fa-solid fa-user-group"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">150</div>
+                    <div class="stat-trend positive">
+                        <i class="fa-solid fa-arrow-trend-up"></i>
+                        <span>+12 new this week</span>
+                    </div>
+                </div>
+
+                <div class="stat-card glow-emerald">
+                    <div class="stat-header">
+                        <span class="stat-label">Monthly Revenue</span>
+                        <div class="stat-icon emerald-icon">
+                            <i class="fa-solid fa-indian-rupee-sign"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">₹1,60,000</div>
+                    <div class="stat-trend positive">
+                        <i class="fa-solid fa-arrow-trend-up"></i>
+                        <span>+14.2% from last month</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-label">Pending Payments</span>
+                        <div class="stat-icon amber-icon">
+                            <i class="fa-regular fa-clock"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">₹12,500</div>
+                    <div class="stat-trend warning">
+                        <span>Due within next 7 days</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity Section -->
+            <div class="activity-section">
+                <div class="activity-header">
+                    <h2 class="section-heading">Recent Activity</h2>
+                    <a href="/activity" class="view-all-link">View all</a>
+                </div>
+
+                <div class="table-wrapper">
+                    <table class="activity-table">
+                        <thead>
+                            <tr>
+                                <th>Member</th>
+                                <th>Tier</th>
+                                <th>Activity</th>
+                                <th>Amount</th>
+                                <th>Time</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="member-cell">
+                                        <div class="member-initials">RS</div>
+                                        <span>Rohan Sharma</span>
+                                    </div>
+                                </td>
+                                <td><span class="tier-badge premium">Premium</span></td>
+                                <td>Membership Renewed</td>
+                                <td class="amount-text">₹3,500</td>
+                                <td class="time-text">18 mins ago</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="member-cell">
+                                        <div class="member-initials">AV</div>
+                                        <span>Ananya Verma</span>
+                                    </div>
+                                </td>
+                                <td><span class="tier-badge pro">Pro</span></td>
+                                <td>New Member Joined</td>
+                                <td class="amount-text">₹2,000</td>
+                                <td class="time-text">1 hour ago</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="member-cell">
+                                        <div class="member-initials">AK</div>
+                                        <span>Amit Kumar</span>
+                                    </div>
+                                </td>
+                                <td><span class="tier-badge normal">Normal</span></td>
+                                <td>Monthly Fee Paid</td>
+                                <td class="amount-text">₹1,000</td>
+                                <td class="time-text">3 hours ago</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="member-cell">
+                                        <div class="member-initials">PS</div>
+                                        <span>Priya Singh</span>
+                                    </div>
+                                </td>
+                                <td><span class="tier-badge premium">Premium</span></td>
+                                <td>Upgraded from Pro</td>
+                                <td class="amount-text">₹1,500</td>
+                                <td class="time-text">Yesterday</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
