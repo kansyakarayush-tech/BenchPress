@@ -1,0 +1,86 @@
+<% layout("/layouts/boilerplate") %>
+<main class="container">
+    <%- include("../partials/sidebar.ejs") %>
+
+    <section class="main-content">
+        <%- include("../partials/navbar.ejs") %>
+
+        <div class="dashboard-content">
+            <!-- Page Top Header & Add Button -->
+            <div class="members-header">
+                <div class="welcome">
+                    <h1>Gym Members</h1>
+                    <p>Manage active memberships, plans, and upcoming renewals.</p>
+                </div>
+
+                <a href="/gym/members/new" class="action-btn primary-btn">
+                    <i class="fa-solid fa-user-plus"></i>
+                    <span>Add Member</span>
+                </a>
+            </div>
+
+            <!-- Member Cards Grid -->
+            <div class="members-grid">
+                <% for (let member of members) { %>
+                    <%
+                        const initials = member.fullName
+                            .split(" ")
+                            .map(n => n[0])
+                            .join("")
+                            .toUpperCase()
+                            .slice(0, 2);
+                        const tierClass = member.tier.toLowerCase();
+                    %>
+                    <div class="member-card">
+                        <!-- Card Top: Identity Left + Signature Gradient Plan Badge Top Right -->
+                        <div class="member-card-top">
+                            <div class="member-card-identity">
+                                <div class="member-card-avatar"><%= initials %></div>
+                                <div class="member-card-title-group">
+                                    <h3 class="member-card-name"><%= member.fullName %></h3>
+                                    <span class="member-card-sub">Joined <%= member.joiningDate.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }) %></span>
+                                </div>
+                            </div>
+
+                            <span class="plan-badge <%= tierClass %>"><%= member.tier %> Plan</span>
+                        </div>
+
+                        <!-- Card Middle: Contact & Billing Details -->
+                        <div class="member-card-details">
+                            <div class="detail-row">
+                                <span class="detail-label"><i class="fa-solid fa-phone"></i> Phone</span>
+                                <span class="detail-value mono"><%= member.phone %></span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label"><i class="fa-regular fa-envelope"></i> Email</span>
+                                <span class="detail-value"><%= member.email %></span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label"><i class="fa-solid fa-indian-rupee-sign"></i> Monthly Fee</span>
+                                <span class="detail-value mono highlight">₹<%= member.monthlyFee.toLocaleString("en-IN") %></span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label"><i class="fa-regular fa-calendar"></i> Renewal</span>
+                                <span class="detail-value mono"><%= member.renewalDate.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }) %></span>
+                            </div>
+                        </div>
+
+                        <!-- Card Footer: Actions -->
+                        <div class="member-card-actions">
+                            <a href="/members/<%= member._id %>/edit" class="card-btn">
+                                <i class="fa-regular fa-pen-to-square"></i>
+                                <span>Edit</span>
+                            </a>
+                            <form action="/members/<%= member._id %>?_method=DELETE" method="POST" class="delete-form">
+                                <button type="submit" class="card-btn delete-btn">
+                                    <i class="fa-regular fa-trash-can"></i>
+                                    <span>Remove</span>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                <% } %>
+            </div>
+        </div>
+    </section>
+</main>
