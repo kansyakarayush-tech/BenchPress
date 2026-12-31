@@ -10,7 +10,7 @@ app.use(express.urlencoded({extended:true}));
 app.use(express.json());
 app.engine("ejs", ejsMate);
 const mongoose = require("mongoose");
-const MONGO_URL = "mongodb://localhost:27017/benchpress";
+const MONGO_URL = process.env.MONGO_URL;
 const Member = require("./models/member");
 
 async function main(){
