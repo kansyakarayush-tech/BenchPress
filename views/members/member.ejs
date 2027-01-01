@@ -67,11 +67,11 @@
 
                         <!-- Card Footer: Actions -->
                         <div class="member-card-actions">
-                            <a href="/members/<%= member._id %>/edit" class="card-btn">
+                            <a href="/gym/members/<%= member._id %>/edit" class="card-btn">
                                 <i class="fa-regular fa-pen-to-square"></i>
                                 <span>Edit</span>
                             </a>
-                            <form action="/members/<%= member._id %>?_method=DELETE" method="POST" class="delete-form">
+                            <form action="/gym/members/<%= member._id %>?_method=DELETE" method="POST" class="delete-form">
                                 <button type="submit" class="card-btn delete-btn">
                                     <i class="fa-regular fa-trash-can"></i>
                                     <span>Remove</span>

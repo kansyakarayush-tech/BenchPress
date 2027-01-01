@@ -6,116 +6,193 @@
         <%- include("../partials/navbar.ejs") %>
 
         <div class="dashboard-content">
-            <!-- Header & Back Link -->
-            <div class="members-header">
-                <div class="welcome">
-                    <h1>Add New Member</h1>
-                    <p>Register a new gym member and assign their membership plan.</p>
+            <div class="form-page-wrapper">
+                <!-- Header & Back Link -->
+                <div class="members-header">
+                    <div class="welcome">
+                        <h1>Add New Member</h1>
+                        <p>Register a new gym member and assign their membership plan.</p>
+                    </div>
+
+                    <a href="/gym/members" class="action-btn">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span>Back to Members</span>
+                    </a>
                 </div>
 
-                <a href="/gym/members" class="action-btn">
-                    <i class="fa-solid fa-arrow-left"></i>
-                    <span>Back to Members</span>
-                </a>
-            </div>
-
-            <!-- Form Card -->
-            <div class="form-card">
-                <form action="/gym/members" method="POST" class="member-form">
-                    <div class="form-grid">
-                        <!-- Full Name -->
-                        <div class="form-group">
-                            <label for="fullName">Full Name</label>
-                            <input
-                                type="text"
-                                id="fullName"
-                                name="fullName"
-                                placeholder="e.g. Rohan Sharma"
-                                required
-                            >
-                        </div>
-
-                        <!-- Email -->
-                        <div class="form-group">
-                            <label for="email">Email Address</label>
-                            <input
-                                type="email"
-                                id="email"
-                                name="email"
-                                placeholder="e.g. rohan@example.com"
-                                required
-                            >
-                        </div>
-
-                        <!-- Phone -->
-                        <div class="form-group">
-                            <label for="phone">Phone Number</label>
-                            <input
-                                type="tel"
-                                id="phone"
-                                name="phone"
-                                placeholder="e.g. 9876543210"
-                                required
-                            >
-                        </div>
-
-                        <!-- Membership Tier -->
-                        <div class="form-group">
-                            <label for="tier">Membership Plan</label>
-                            <select id="tier" name="tier" required>
-                                <option value="Normal">Normal Plan — ₹1,000/mo</option>
-                                <option value="Pro">Pro Plan — ₹2,000/mo</option>
-                                <option value="Premium">Premium Plan — ₹3,500/mo</option>
-                            </select>
-                        </div>
-
-                        <!-- Monthly Fee -->
-                        <div class="form-group">
-                            <label for="monthlyFee">Monthly Fee (₹)</label>
-                            <input
-                                type="number"
-                                id="monthlyFee"
-                                name="monthlyFee"
-                                placeholder="1000"
-                                min="0"
-                                class="mono-input"
-                                required
-                            >
-                        </div>
-
-                        <!-- Joining Date -->
-                        <div class="form-group">
-                            <label for="joiningDate">Joining Date</label>
-                            <input
-                                type="date"
-                                id="joiningDate"
-                                name="joiningDate"
-                                class="mono-input"
-                                required
-                            >
-                        </div>
-
-                        <!-- Renewal Date -->
-                        <div class="form-group">
-                            <label for="renewalDate">Next Renewal Date</label>
-                            <input
-                                type="date"
-                                id="renewalDate"
-                                name="renewalDate"
-                                class="mono-input"
-                                required
-                            >
+                <!-- Server-Side Validation Banner (shown only if server catches an error) -->
+                <% if (typeof errorMsg !== 'undefined' && errorMsg) { %>
+                    <div class="form-alert-error">
+                        <i class="fa-solid fa-circle-exclamation"></i>
+                        <div>
+                            <strong>Unable to save member</strong>
+                            <p><%= errorMsg %></p>
                         </div>
                     </div>
+                <% } %>
 
-                    <div class="form-actions">
-                        <a href="/gym/members" class="action-btn">Cancel</a>
-                        <button type="submit" class="action-btn primary-btn">
-                            <i class="fa-solid fa-check"></i>
-                            <span>Save Member</span>
-                        </button>
-                    </div>
-                </form>
+                <!-- Centered Form Card -->
+                <div class="form-card">
+                    <form action="/gym/members" method="POST" class="member-form">
+                        
+                        <!-- Section 1: Personal Details -->
+                        <div class="form-section">
+                            <div class="form-section-header">
+                                <span class="step-tag">01</span>
+                                <div>
+                                    <h3>Personal Details</h3>
+                                    <p>Basic contact information for member check-ins and reminders.</p>
+                                </div>
+                            </div>
+
+                            <div class="form-grid">
+                                <div class="form-group full-width">
+                                    <label for="fullName">Full Name <span class="required-star">*</span></label>
+                                    <div class="input-wrapper">
+                                        <i class="fa-regular fa-user input-icon"></i>
+                                        <input
+                                            type="text"
+                                            id="fullName"
+                                            name="fullName"
+                                            value="<%= typeof oldInput !== 'undefined' && oldInput.fullName ? oldInput.fullName : '' %>"
+                                            placeholder="e.g. Rohan Sharma"
+                                            minlength="2"
+                                            maxlength="60"
+                                            required
+                                        >
+                                    </div>
+                                    <span class="field-error">
+                                        <i class="fa-solid fa-triangle-exclamation"></i> Please enter the member's full name (at least 2 characters).
+                                    </span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="email">Email Address <span class="required-star">*</span></label>
+                                    <div class="input-wrapper">
+                                        <i class="fa-regular fa-envelope input-icon"></i>
+                                        <input
+                                            type="email"
+                                            id="email"
+                                            name="email"
+                                            value="<%= typeof oldInput !== 'undefined' && oldInput.email ? oldInput.email : '' %>"
+                                            placeholder="e.g. rohan@example.com"
+                                            required
+                                        >
+                                    </div>
+                                    <span class="field-error">
+                                        <i class="fa-solid fa-triangle-exclamation"></i> Enter a valid email address.
+                                    </span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="phone">Phone Number <span class="required-star">*</span></label>
+                                    <div class="input-wrapper">
+                                        <i class="fa-solid fa-phone input-icon"></i>
+                                        <input
+                                            type="tel"
+                                            id="phone"
+                                            name="phone"
+                                            value="<%= typeof oldInput !== 'undefined' && oldInput.phone ? oldInput.phone : '' %>"
+                                            placeholder="e.g. 9876543210"
+                                            pattern="[0-9]{10}"
+                                            maxlength="10"
+                                            required
+                                        >
+                                    </div>
+                                    <span class="field-error">
+                                        <i class="fa-solid fa-triangle-exclamation"></i> Enter a valid 10-digit mobile number.
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Section 2: Plan & Billing Cycle -->
+                        <div class="form-section">
+                            <div class="form-section-header">
+                                <span class="step-tag">02</span>
+                                <div>
+                                    <h3>Membership Plan & Cycle</h3>
+                                    <p>Select a plan tier—monthly fee is assigned automatically.</p>
+                                </div>
+                            </div>
+
+                            <!-- Interactive Plan Selector Cards -->
+                            <% const selectedTier = typeof oldInput !== 'undefined' && oldInput.tier ? oldInput.tier : 'Normal'; %>
+                            <div class="plan-selector-grid">
+                                <label class="plan-option">
+                                    <input type="radio" name="tier" value="Normal" <%= selectedTier === 'Normal' ? 'checked' : '' %> required>
+                                    <div class="plan-option-top">
+                                        <span class="plan-badge normal">Normal</span>
+                                        <span class="plan-radio-dot"></span>
+                                    </div>
+                                    <div class="plan-price">₹1,000<span>/mo</span></div>
+                                    <p class="plan-desc">Standard gym floor & cardio access</p>
+                                </label>
+
+                                <label class="plan-option">
+                                    <input type="radio" name="tier" value="Pro" <%= selectedTier === 'Pro' ? 'checked' : '' %> required>
+                                    <div class="plan-option-top">
+                                        <span class="plan-badge pro">Pro</span>
+                                        <span class="plan-radio-dot"></span>
+                                    </div>
+                                    <div class="plan-price">₹2,000<span>/mo</span></div>
+                                    <p class="plan-desc">Gym floor + all group fitness classes</p>
+                                </label>
+
+                                <label class="plan-option">
+                                    <input type="radio" name="tier" value="Premium" <%= selectedTier === 'Premium' ? 'checked' : '' %> required>
+                                    <div class="plan-option-top">
+                                        <span class="plan-badge premium">Premium</span>
+                                        <span class="plan-radio-dot"></span>
+                                    </div>
+                                    <div class="plan-price">₹3,500<span>/mo</span></div>
+                                    <p class="plan-desc">All access + personal trainer sessions</p>
+                                </label>
+                            </div>
+
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="joiningDate">Joining Date <span class="required-star">*</span></label>
+                                    <input
+                                        type="date"
+                                        id="joiningDate"
+                                        name="joiningDate"
+                                        value="<%= typeof oldInput !== 'undefined' && oldInput.joiningDate ? oldInput.joiningDate : '' %>"
+                                        class="mono-input"
+                                        required
+                                    >
+                                    <span class="field-error">
+                                        <i class="fa-solid fa-triangle-exclamation"></i> Please choose a joining date.
+                                    </span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="renewalDate">Next Renewal Date <span class="required-star">*</span></label>
+                                    <input
+                                        type="date"
+                                        id="renewalDate"
+                                        name="renewalDate"
+                                        value="<%= typeof oldInput !== 'undefined' && oldInput.renewalDate ? oldInput.renewalDate : '' %>"
+                                        class="mono-input"
+                                        required
+                                    >
+                                    <span class="field-error">
+                                        <i class="fa-solid fa-triangle-exclamation"></i> Please choose a renewal date.
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Form Footer Actions -->
+                        <div class="form-actions">
+                            <a href="/gym/members" class="action-btn">Cancel</a>
+                            <button type="submit" class="action-btn primary-btn">
+                                <i class="fa-solid fa-check"></i>
+                                <span>Save Member</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
             </div>
         </div>
     </section>
